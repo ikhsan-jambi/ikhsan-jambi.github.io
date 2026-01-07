@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>1224413 Jambi</title>
+
+<style>
+:root {
+    --primary: #00b894;
+    --dark: #0f2027;
+}
+
+/* GLOBAL */
+* {margin:0; padding:0; box-sizing:border-box; font-family:'Segoe UI', sans-serif;}
+html {scroll-behavior: smooth;}
+body {background: var(--dark); color:white; overflow-x:hidden;}
+
+/* LOADING SCREEN */
+#loader {
+    position: fixed;
+    top:0; left:0; width:100%; height:100%;
+    background: var(--dark);
+    display:flex; justify-content:center; align-items:center;
+    z-index:9999;
+}
+#loader .spinner {
+    border: 6px solid rgba(255,255,255,0.2);
+    border-top: 6px solid var(--primary);
+    border-radius: 50%;
+    width: 80px; height: 80px;
+    animation: spin 1s linear infinite;
+}
+@keyframes spin {100%{transform: rotate(360deg);}}
+
+/* NAVBAR */
+nav {
+    position: fixed; width:100%; top:0;
+    padding: 15px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+    backdrop-filter: blur(10px); background: rgba(0,0,0,0.5); z-index: 100;
+}
+nav h2 {color: var(--primary);}
+.menu {display:flex; gap:20px;}
+.menu a {color:white; text-decoration:none; font-weight:500;}
+.menu a:hover {color: var(--primary);}
+#toggle{display:none;}
+.hamburger {display:none; font-size:26px; cursor:pointer;}
+
+/* SECTIONS */
+section {min-height:100vh; padding:120px 60px; display:flex; align-items:center; opacity:0; transform: translateY(30px); transition:all 0.8s ease;}
+section.visible {opacity:1; transform:translateY(0);}
+
+/* HERO */
+.hero {
+    background: linear-gradient(to right, rgba(0,0,0,.7), rgba(0,0,0,.3)),
+        url("https://upload.wikimedia.org/wikipedia/commons/4/45/Jembatan_Gentala_Arasy.jpg");
+    background-size: cover; background-position:center;
+}
+.hero h1 {font-size:50px;}
+.hero span {color: var(--primary);}
+
+/* ABOUT */
+.about {background: linear-gradient(135deg,#00b894,#0f2027);}
+.about-container {display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:center; width:100%;}
+.about-map img {
+    width:100%; max-width:800px; height:auto; border-radius:20px; background: rgba(255,255,255,0.1);
+    padding:10px; box-shadow:0 8px 20px rgba(0,0,0,0.5); margin:0 auto;
+}
+
+/* WISATA */
+.cards {display:grid; grid-template-columns: repeat(auto-fit,minmax(260px,1fr)); gap:25px; width:100%;}
+.card {background: rgba(255,255,255,0.1); border-radius:15px; overflow:hidden;}
+.card img {width:100%; height:180px; object-fit:cover;}
+.card h3 {padding:15px; color: var(--primary);}
+
+/* CONTACT */
+/* CONTACT */
+.contact {
+    display: flex;           /* ubah dari text-align */
+    flex-direction: column;  /* susun ke bawah */
+    align-items: center;     /* bikin semua isi ke tengah */
+    justify-content: center; /* optional, vertical center */
+    width: 100%;
+    gap: 10px;               /* jarak antar elemen */
+}
+.contact a {
+    color: var(--primary);
+    text-decoration: none;
+}
+
+
+/* FOOTER */
+footer {background:black; text-align:center; padding:15px;}
+
+/* RESPONSIVE */
+@media (max-width:768px){
+    .hamburger{display:block;}
+    .menu {
+        position:absolute; top:65px; left:0; width:100%; background: rgba(0,0,0,0.9);
+        flex-direction: column; align-items:center; display:none; padding:20px 0;
+    }
+    #toggle:checked + .hamburger + .menu{display:flex;}
+    section{padding:100px 25px;}
+    .hero h1{font-size:34px;}
+    .about-container{grid-template-columns:1fr; text-align:center;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOADING -->
+<div id="loader"><div class="spinner"></div></div>
+
+<!-- NAVBAR -->
+<nav>
+    <h2>Ican-Jambi</h2>
+    <input type="checkbox" id="toggle">
+    <label for="toggle" class="hamburger">☰</label>
+    <div class="menu">
+        <a href="#home" class="scroll-link">Beranda</a>
+        <a href="#about" class="scroll-link">Tentang</a>
+        <a href="#wisata" class="scroll-link">Wisata</a>
+        <a href="berita.html" class="loading-link">Berita</a>
+        <a href="#contact" class="scroll-link">Kontak</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section id="home" class="hero">
+    <div>
+        <h1>Explore <span>Provinsi Jambi</span></h1>
+        <p>Provinsi Melayu bersejarah dengan budaya dan wisata yang kaya.</p>
+    </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about" class="about">
+    <div class="about-container">
+        <div>
+            <h2>Tentang Provinsi Jambi</h2>
+            <p>Provinsi Jambi beribu kota Kota Jambi yang terletak di Pulau Sumatra. Provinsi ini berada di sepanjang Sungai Batanghari dan menjadi pusat pemerintahan, ekonomi, dan kebudayaan Melayu.</p>
+            <p>Secara geografis, Provinsi Jambi memiliki lokasi strategis yang mendukung perkembangan perdagangan dan pariwisata.</p>
+        </div>
+        <div class="about-map">
+            <img src="map_jambi.png" alt="Peta Provinsi Jambi">
+        </div>
+    </div>
+</section>
+
+<!-- WISATA -->
+<section id="wisata">
+    <div class="cards">
+        <div class="card"><img src="pancuran_rayo.jpg"><h3>Pancaro Rayo</h3></div>
+        <div class="card"><img src="gunung_kerinci.jpg"><h3>Gunung Kerinci</h3></div>
+        <div class="card"><img src="gentala_arasy.jpg"><h3>Gentala Arasy</h3></div>
+    </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact">
+    <div>
+        <h2>Kontak</h2>
+        <p>Nim : 1224413 <br>
+            Nama : Ikhsan Tri Anugrah Pradana <br>
+            Email: icaanngantengg@gmail.com</p>
+        <p>Instagram: <a href="https://instagram.com/icaann.nn">@icaann.nn</a></p>
+    </div>
+</section>
+
+<footer>
+    <p>Website Provinsi Jambi | UAS SIM</p>
+</footer>
+
+<script>
+// LOADING
+window.addEventListener('load', ()=> {
+    setTimeout(()=>{document.getElementById('loader').style.display='none';},2500);
+});
+
+// FADE IN ON SCROLL
+const sections = document.querySelectorAll('section');
+const observer = new IntersectionObserver((entries)=>{
+    entries.forEach(entry=>{
+        if(entry.isIntersecting){entry.target.classList.add('visible');}
+    });
+},{threshold:0.2});
+sections.forEach(sec=>observer.observe(sec));
+
+// SMOOTH SCROLL FOR ANCHORS
+document.querySelectorAll('.scroll-link').forEach(link=>{
+    link.addEventListener('click', e=>{
+        e.preventDefault();
+        const target = document.querySelector(link.getAttribute('href'));
+        target.scrollIntoView({behavior:'smooth'});
+    });
+});
+
+// LOADING BEFORE BERITA.HTML
+document.querySelectorAll('.loading-link').forEach(link=>{
+    link.addEventListener('click', e=>{
+        e.preventDefault();
+        document.getElementById('loader').style.display='flex';
+        setTimeout(()=>{window.location=link.href;},2000);
+    });
+});
+</script>
+
+</body>
+</html>

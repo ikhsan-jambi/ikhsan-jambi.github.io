@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ikhsan Jambi</title>
+
+<style>
+:root {
+    --primary: #00b894;
+    --dark: #0f2027;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--dark);
+    color: white;
+}
+
+/* NAVBAR */
+nav {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    padding: 15px 40px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    backdrop-filter: blur(10px);
+    background: rgba(0,0,0,0.5);
+    z-index: 100;
+}
+
+nav h2 {
+    color: var(--primary);
+}
+
+.menu {
+    display: flex;
+    gap: 20px;
+}
+
+.menu a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.menu a:hover {
+    color: var(--primary);
+}
+
+/* HAMBURGER */
+#toggle {
+    display: none;
+}
+
+.hamburger {
+    display: none;
+    font-size: 26px;
+    cursor: pointer;
+}
+
+/* HERO */
+.hero {
+    background:
+        linear-gradient(to right, rgba(0,0,0,.7), rgba(0,0,0,.3)),
+        url("https://upload.wikimedia.org/wikipedia/commons/4/45/Jembatan_Gentala_Arasy.jpg");
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    padding: 120px 60px;
+}
+
+.hero h1 {
+    font-size: 48px;
+}
+
+.hero span {
+    color: var(--primary);
+}
+
+/* BERITA */
+.berita-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 40px;
+}
+
+.berita-card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(12px);
+    border-radius: 20px;
+    overflow: hidden;
+    cursor: pointer;
+    position: relative;
+    transition: transform 0.3s ease;
+}
+
+.berita-card:hover {
+    transform: translateY(-5px);
+}
+
+/* Hide description initially */
+.berita-card .desc {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    padding: 15px;
+    opacity: 0;
+    max-height: 0;
+    overflow: hidden;
+    transition: opacity 0.4s ease, max-height 0.4s ease;
+}
+
+/* Checkbox trick */
+.berita-card input[type="checkbox"] {
+    display: none;
+}
+
+.berita-card input[type="checkbox"]:checked ~ .desc {
+    opacity: 1;
+    max-height: 200px;
+}
+
+/* CARD IMAGE */
+.berita-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+}
+
+.berita-card h3 {
+    padding: 15px;
+    color: var(--primary);
+}
+
+/* FOOTER */
+footer {
+    background: black;
+    text-align: center;
+    padding: 15px;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+
+    .hamburger {
+        display: block;
+    }
+
+    .menu {
+        position: absolute;
+        top: 65px;
+        left: 0;
+        width: 100%;
+        background: rgba(0,0,0,0.9);
+        flex-direction: column;
+        align-items: center;
+        display: none;
+        padding: 20px 0;
+    }
+
+    #toggle:checked + .hamburger + .menu {
+        display: flex;
+    }
+
+    .hero h1 {
+        font-size: 32px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAVBAR -->
+<nav>
+    <h2>Jambi</h2>
+
+    <input type="checkbox" id="toggle">
+    <label for="toggle" class="hamburger">☰</label>
+
+    <div class="menu">
+        <a href="index.html">Beranda</a>
+        <a href="index.html#about">Tentang</a>
+        <a href="index.html#wisata">Wisata</a>
+        <a href="berita.html">Berita</a>
+        <a href="index.html#contact">Kontak</a>
+    </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+    <div>
+        <h1>Berita <span>Provinsi Jambi</span></h1>
+        <p>Klik gambar untuk melihat detail berita.</p>
+    </div>
+</section>
+
+<!-- BERITA CONTENT -->
+<section>
+    <div class="berita-container">
+
+        <!-- CARD 1 -->
+        <label class="berita-card">
+            <input type="checkbox">
+            <img src="isu_pancaran.png" alt="Pancaro Rayo">
+            <h3>Isu mistis pada Pancaro Rayo</h3>
+            <div class="desc">
+                didominasi oleh cerita mistis seperti penampakan sosok wanita cantik
+                 berbaju merah yang konon menyesatkan pengunjung, legenda "pintu ajaib"
+                 di balik tirai air yang menyimpan emas, serta kepercayaan bahwa tempat
+                 itu adalah pemandian tujuh bidadari ribuan tahun lalu, di tengah
+                 keindahan alamnya yang menantang namun minim fasilitas umum seperti toilet. 
+            </div>
+        </label>
+
+        <!-- CARD 2 -->
+        <label class="berita-card">
+            <input type="checkbox">
+            <img src="erupsi.jpeg" alt="Gunung Kerinci">
+            <h3>Erupsi Gunung Kerinci</h3>
+            <div class="desc">
+                Isu erupsi Gunung Kerinci terbaru (per awal Januari 2026)
+                menunjukkan aktivitas vulkanik meningkat tajam, status 
+                tetap Level II (Waspada), dengan lonjakan kegempaan
+                (terutama vulkanik dangkal) dan semburan asap putih,
+                membuat pendakian ditutup sementara dengan rekomendasi
+                menjauhi radius 3 km dari kawah karena potensi erupsi
+                tiba-tiba dan bahaya gas vulkanik
+            </div>
+        </label>
+
+        <!-- CARD 3 -->
+        <label class="berita-card">
+            <input type="checkbox">
+            <img src="gentala_2.jpg" alt="Gentala Arasy">
+            <h3>Kasus Gentala Arasy ditabrak tongkang</h3>
+            <div class="desc">
+                Mei 2025: Sebuah tongkang batu bara menabrak tiang penyangga (fender)
+                jembatan saat hujan deras dan angin kencang melanda Provinsi Jambi.
+                Kejadian ini terekam dalam video yang viral di media sosial.
+        </label>
+
+    </div>
+</section>
+
+<footer>
+    <p>Website Provinsi Jambi | UAS SIM</p>
+</footer>
+
+</body>
+</html>
